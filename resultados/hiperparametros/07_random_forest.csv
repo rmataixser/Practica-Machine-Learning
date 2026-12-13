@@ -1,3 +1,2 @@
 modelo,max_features,min_samples_leaf,n_estimators
 Random Forest,0.33,3,300
-Extra Trees,0.5,3,300
