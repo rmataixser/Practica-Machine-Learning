@@ -26,7 +26,7 @@ SEMILLA = 42
 COLUMNAS_GRUPO = ["city", "location", "property_type", "Total_Area", "price"]
 
 COLS_CATEGORICAS = ["city", "property_type", "zona", "location_id"]
-PATRON_ONE_HOT = r"^(city_|tipo_)"          # columnas creadas por one_hot()
+PATRON_ONE_HOT = r"^(?:city_|tipo_)"          # columnas creadas por one_hot()
 
 # Variables numéricas de cada familia de modelos
 NUM_LINEAL = ["log_area", "log_baths", "log_bedrooms", "dist_centro_km", "frec_zona"]
