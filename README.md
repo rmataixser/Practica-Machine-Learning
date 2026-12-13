@@ -18,7 +18,11 @@ Práctica de Aprendizaje Automático del Máster en Ciencia de Datos e IA de CUN
 
 Queremos estimar a qué precio se vende una vivienda en las cinco grandes ciudades de Pakistán (Karachi, Lahore, Islamabad, Rawalpindi y Faisalabad) a partir de sus características: tipo, superficie, habitaciones, baños y ubicación.
 
-Hoy, quien compra o vende tiene poca referencia. El precio lo marcan el propietario o el agente, y la forma habitual de contrastarlo es mirar anuncios parecidos en un portal o pagar una tasación. La tasación es lenta, cuesta dinero y depende de quién la haga. Comparar anuncios a mano funciona mal en cuanto la vivienda no es "típica", y los precios medios por zona no tienen en cuenta ni el tipo ni el tamaño de la vivienda.
+Hoy, quien compra o vende tiene poca referencia. El precio lo marcan el propietario o el agente, y la forma habitual de contrastarlo es mirar anuncios parecidos en un portal o pagar una tasación. Las dos tienen limitaciones conocidas:
+
+- **La tasación depende de quién la haga.** Cuando el tasador conoce el precio pactado, tiende a confirmarlo: en viviendas tasadas dos veces, los tasadores que lo conocían tuvieron más del doble de probabilidad de llegar al menos a ese precio, y sus valoraciones fueron de media entre un 4,2 % y un 8,3 % más altas [1]. La complejidad de la vivienda, el exceso de confianza y la presión del cliente también aumentan la diferencia entre tasadores [2].
+- **En Pakistán no hay una referencia oficial fiable.** Cada inmueble tiene tres valores: el de las tablas de la Administración tributaria (FBR), el de la administración provincial (*DC rate*) y el real de mercado. Los dos oficiales están muy por debajo del real, y el FBR los ha ido subiendo por fases para acercarlos al mercado [3, 4].
+- **Comparar anuncios a mano funciona mal** cuando la vivienda no es "típica", y los precios medios por zona no tienen en cuenta ni el tipo ni el tamaño de la vivienda. Incluso automatizado, el método de comparación con viviendas parecidas es menos preciso que un modelo de aprendizaje automático. Con 1,2 millones de valoraciones en Alemania, su error porcentual medio fue del 21,3 %, frente al 14,7 % de XGBoost, y tendía a infravalorar [5].
 
 Un modelo que dé un precio estimado en segundos le sirve a varias partes:
 
@@ -115,3 +119,15 @@ Practica-Machine-Learning/
    pip install -r requirements.txt
    ```
 4. Ejecutar los notebooks en orden, desde el 01.
+
+## 7. Referencias
+
+[1] Eriksen, M. D., Fout, H. B., Palim, M. y Rosenblatt, E. (2020). Contract Price Confirmation Bias: Evidence from Repeat Appraisals. *The Journal of Real Estate Finance and Economics*, 60, 77–98. https://doi.org/10.1007/s11146-019-09716-w
+
+[2] Lee, C.-C., Lee, H.-Y., Yeh, W.-C. y Yu, Z. (2022). The impacts of task complexity, overconfidence, confirmation bias, customer influence, and anchoring on variations in real estate valuations. *International Journal of Strategic Property Management*, 26(2). https://journals.vilniustech.lt/index.php/IJSPM/article/view/16704
+
+[3] Khan, M. Z. (6 de marzo de 2022). New property values bring FBR rates 'down to earth'. *Dawn*. https://www.dawn.com/news/1678545
+
+[4] Zameen.com (2019). FBR valuation tables 2019 – What's coming next? https://www.zameen.com/blog/fbr-valuation-tables-2019-whats-coming-next.html
+
+[5] Stang, M., Krämer, B., Nagl, C. y Schäfers, W. (2022). From human business to machine learning: methods for automating real estate appraisals and their practical implications. *Zeitschrift für Immobilienökonomie*. https://doi.org/10.1365/s41056-022-00063-1
