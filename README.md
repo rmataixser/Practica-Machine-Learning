@@ -90,12 +90,14 @@ Practica-Machine-Learning/
 │   ├── bronze/Property.csv       # datos originales
 │   └── silver/                   # salida.csv (datos limpios), train.csv y test.csv
 ├── notebooks/
-│   ├── 00_descripcion_datos.ipynb
-│   ├── 01_limpieza.ipynb
-│   ├── 02_particion_train_test.ipynb
-│   └── 03_EDA.ipynb
+│   ├── 01_descripcion_datos.ipynb
+│   ├── 02_limpieza.ipynb
+│   ├── 03_particion_train_test.ipynb
+│   └── 04_EDA.ipynb
 ├── src/
 │   └── graficos.py               # funciones de gráficos para el EDA
+├── resultados/                   # resultados de validación cruzada de cada modelo (CSV)
+├── reports/                      # memoria en PDF
 ├── html/                         # notebooks exportados a HTML
 ├── requirements.txt
 └── README.md
@@ -112,4 +114,4 @@ Practica-Machine-Learning/
    ```
    pip install -r requirements.txt
    ```
-4. Ejecutar los notebooks en orden, de `00` a `03`.
+4. Ejecutar los notebooks en orden, desde el 01.
