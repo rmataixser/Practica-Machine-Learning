@@ -1,4 +1,4 @@
-# Funciones de visualización para el EDA.
+# Funciones de visualización para el EDA y para evaluar los modelos.
 
 # Todas reciben un DataFrame para poder llamarlas desde cualquier notebook.
 
@@ -189,5 +189,160 @@ def plot_serie_temporal(df: pd.DataFrame, fecha="date_added", freq="M",
     ax.tick_params(axis="x", rotation=60)
     ax.set_ylabel("Nº de anuncios")
     _titulo(ax, "Anuncios publicados por periodo")
+    plt.tight_layout()
+    return fig
+
+
+# =====================================================================
+# Gráficos para evaluar modelos
+# Reciben lo que devuelve src/evaluacion.py:
+#   - resultados: tabla de cargar_resultados() o de evaluar_modelo()
+#     (columnas modelo, fold, rmse_log, mae_log, error_pct_mediano, mae_eur, r2_log).
+#   - pred: predicciones fuera de fold de evaluar_modelo()
+#     (columnas city, property_type, real_log, pred_log).
+#     Se puede pasar un diccionario {nombre: pred} para comparar varios modelos.
+# =====================================================================
+
+NOMBRES_GRUPOS = {"city": "ciudad", "property_type": "tipo de vivienda"}
+
+ETIQUETAS_METRICAS = {
+    "rmse_log": "RMSE (log del precio)",
+    "mae_log": "MAE (log del precio)",
+    "error_pct_mediano": "Error porcentual mediano (%)",
+    "mae_eur": "MAE (€)",
+    "r2_log": "R² (log del precio)",
+}
+
+
+def _como_diccionario(pred, nombre="Modelo"):
+    return pred if isinstance(pred, dict) else {nombre: pred}
+
+
+# Compara los modelos con la media de una métrica y su desviación entre folds.
+# Ordena de mejor a peor (en R² más alto es mejor; en el resto, más bajo).
+def plot_comparacion_modelos(resultados: pd.DataFrame, metrica="rmse_log", figsize=(8, 4.5)):
+    media = resultados[resultados["fold"] == "media"].set_index("modelo")[metrica]
+    desv = resultados[resultados["fold"] == "desv"].set_index("modelo")[metrica]
+    mayor_es_mejor = metrica == "r2_log"
+    media = media.sort_values(ascending=mayor_es_mejor)   # el mejor queda arriba en barh
+    desv = desv.reindex(media.index)
+
+    fig, ax = plt.subplots(figsize=figsize)
+    ax.barh(media.index, media.values, xerr=desv.values, color=COLOR, capsize=3)
+    for i, v in enumerate(media.values):   # valor dentro de la barra, para no tapar la desviación
+        texto = f"{v:.3f}" if abs(v) < 100 else f"{v:,.0f}".replace(",", ".")
+        ax.text(v * 0.98, i, texto, va="center", ha="right", color="white", fontsize=9,
+                fontweight="bold")
+    ax.set_xlabel(f"{ETIQUETAS_METRICAS.get(metrica, metrica)} en validación")
+    ax.grid(axis="x", alpha=0.3)
+    ax.set_title("¿Qué modelo se equivoca menos?\n"
+                 "Media de los 5 folds de validación, con su desviación", loc="left")
+    plt.tight_layout()
+    return fig
+
+
+# Compara el precio real con el predicho, en log o en euros (escala log en los ejes).
+# Cada punto es un anuncio; lo ideal es que queden sobre la diagonal.
+def plot_real_vs_predicho(pred, muestra=20000, figsize=None):
+    preds = _como_diccionario(pred)
+    figsize = figsize or (5.5 * len(preds), 5)
+    fig, axes = plt.subplots(1, len(preds), figsize=figsize, squeeze=False)
+    for ax, (nombre, p) in zip(axes[0], preds.items()):
+        datos = p.dropna(subset=["pred_log"])
+        datos = datos.sample(min(muestra, len(datos)), random_state=42)
+        real, predicho = np.exp(datos["real_log"]), np.exp(datos["pred_log"])
+        ax.scatter(real, predicho, s=5, alpha=0.2, color=COLOR)
+        limites = [min(real.min(), predicho.min()), max(real.max(), predicho.max())]
+        ax.plot(limites, limites, color="indianred", lw=1.5, label="predicción perfecta")
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_xlabel("Precio real (€, escala log)")
+        ax.set_ylabel("Precio predicho (€, escala log)")
+        ax.set_title(nombre, loc="left")
+        ax.legend(frameon=False, loc="upper left")
+        ax.grid(alpha=0.3)
+    fig.suptitle("¿Se acercan las predicciones al precio real?\n"
+                 "Precio real frente a predicho en validación (muestra de anuncios)",
+                 x=0.02, ha="left")
+    plt.tight_layout()
+    return fig
+
+
+# Muestra los residuos (predicho - real, en log):
+# a la izquierda frente al precio predicho, para ver si el error depende del precio;
+# a la derecha su distribución. Un residuo de +0,1 es predecir un 10 % de más, aprox.
+def plot_residuos(pred, muestra=20000, figsize=(12, 4.5), nombre="Modelo"):
+    preds = _como_diccionario(pred, nombre)
+    fig, axes = plt.subplots(1, 2, figsize=figsize)
+    for i, (nom, p) in enumerate(preds.items()):
+        datos = p.dropna(subset=["pred_log"])
+        residuo = datos["pred_log"] - datos["real_log"]
+        color = COLOR if len(preds) == 1 else None
+        m = datos.sample(min(muestra, len(datos)), random_state=42).index
+        axes[0].scatter(np.exp(datos.loc[m, "pred_log"]), residuo.loc[m], s=5, alpha=0.2,
+                        color=color or f"C{i}", label=nom)
+        axes[1].hist(residuo, bins=80, range=(-1.5, 1.5), histtype="step" if len(preds) > 1 else "bar",
+                     color=color or f"C{i}", lw=1.5, alpha=0.9, label=f"{nom} (mediana {residuo.median():+.3f})")
+    axes[0].axhline(0, color="black", lw=1)
+    axes[0].set_xscale("log")
+    axes[0].set_xlabel("Precio predicho (€, escala log)")
+    axes[0].set_ylabel("Residuo (predicho − real, log)")
+    axes[1].axvline(0, color="black", lw=1)
+    axes[1].set_xlabel("Residuo (predicho − real, log)")
+    axes[1].set_ylabel("Nº de anuncios")
+    axes[1].legend(frameon=False, fontsize=8)
+    if len(preds) > 1:
+        axes[0].legend(frameon=False, markerscale=3)
+    for ax in axes:
+        ax.grid(alpha=0.3)
+    fig.suptitle("¿Se equivoca el modelo igual en todos los precios?\n"
+                 "Residuos en validación: frente al precio predicho y su distribución",
+                 x=0.02, ha="left")
+    plt.tight_layout()
+    return fig
+
+
+# Calcula el error de cada grupo (ciudad, tipo de vivienda...) a partir de las predicciones.
+def error_por_grupo(pred, grupo="city") -> pd.DataFrame:
+    filas = []
+    for nombre, p in _como_diccionario(pred).items():
+        datos = p.dropna(subset=["pred_log"])
+        for valor, d in datos.groupby(grupo, observed=True):
+            error = d["pred_log"] - d["real_log"]
+            filas.append({
+                grupo: valor,
+                "modelo": nombre,
+                "anuncios": len(d),
+                "rmse_log": np.sqrt((error ** 2).mean()),
+                "error_pct_mediano": ((np.exp(error) - 1).abs() * 100).median(),
+                "sesgo_mediano_pct": (np.exp(error.median()) - 1) * 100,
+            })
+    return pd.DataFrame(filas)
+
+
+# Muestra el error de cada grupo (por defecto, el error porcentual mediano por ciudad).
+# Con varios modelos, una barra por modelo. Debajo de cada grupo, el número de anuncios.
+def plot_error_por_grupo(pred, grupo="city", metrica="error_pct_mediano", figsize=(9, 4.5)):
+    tabla = error_por_grupo(pred, grupo)
+    orden = (tabla.groupby(grupo, observed=True)[metrica].mean()
+             .sort_values(ascending=False).index)
+    anuncios = tabla.groupby(grupo, observed=True)["anuncios"].first()
+
+    fig, ax = plt.subplots(figsize=figsize)
+    modelos = tabla["modelo"].unique()
+    sns.barplot(data=tabla, x=grupo, y=metrica, hue="modelo" if len(modelos) > 1 else None,
+                order=orden, color=COLOR if len(modelos) == 1 else None, ax=ax)
+    for cont in ax.containers:
+        ax.bar_label(cont, fmt="%.1f" if metrica == "error_pct_mediano" else "%.3f", fontsize=8)
+    ax.set_xticks(range(len(orden)),
+                  [f"{v}\n({anuncios[v]:,} anuncios)".replace(",", ".") for v in orden])
+    ax.set_xlabel("")
+    ax.set_ylabel(ETIQUETAS_METRICAS.get(metrica, metrica))
+    if len(modelos) > 1:
+        ax.legend(frameon=False, title=None)
+    ax.grid(axis="y", alpha=0.3)
+    ax.set_title(f"¿Dónde se equivoca más el modelo?\n"
+                 f"{ETIQUETAS_METRICAS.get(metrica, metrica)} en validación por "
+                 f"{NOMBRES_GRUPOS.get(grupo, grupo)}", loc="left")
     plt.tight_layout()
     return fig
