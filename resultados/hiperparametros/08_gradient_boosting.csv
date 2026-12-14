@@ -1,0 +1,2 @@
+modelo,max_leaf_nodes,min_samples_leaf,learning_rate,max_iter
+Gradient Boosting,31,50,0.05,1500
