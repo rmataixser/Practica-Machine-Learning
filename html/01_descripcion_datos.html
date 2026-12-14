@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>00_descripcion_datos</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>01_descripcion_datos</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7805,7 +7805,7 @@ a.anchor-link {
 <h1 id="Informaci%C3%B3n-del-dataset">Información del dataset<a class="anchor-link" href="#Informaci%C3%B3n-del-dataset">¶</a></h1><p>Trabajamos con anuncios de propiedades de <a href="https://www.zameen.com">zameen.com</a> en cinco ciudades de Pakistán (Karachi, Lahore, Islamabad, Rawalpindi y Faisalabad). Los datos son el archivo <code>Property.csv</code> del conjunto <a href="https://www.kaggle.com/datasets/huzzefakhan/zameencom-property-data-pakistan">Zameen.com Property Data Pakistan</a> de Kaggle. Se guarda en <code>data/bronze/</code> y no se sube al repositorio.</p>
 <p>Queremos predecir el precio de venta (<code>price</code>) a partir de las características del anuncio, así que es un problema de regresión supervisada.</p>
 <p>Empezamos con otra versión del mismo conjunto, <code>Entities.csv</code>, pero tenía un error en la superficie (se había perdido el punto decimal al convertirla) y le faltaban unos 23.000 anuncios. Por eso nos quedamos con <code>Property.csv</code>.</p>
-<p>En este notebook solo describimos los datos tal como llegan, sin modificar nada. La limpieza está en <code>01_limpieza.ipynb</code>, y lo que dependa del análisis exploratorio lo dejamos para el EDA, que haremos solo con el train.</p>
+<p>En este notebook solo describimos los datos tal como llegan, sin modificar nada. La limpieza está en <code>02_limpieza.ipynb</code>, y lo que dependa del análisis exploratorio lo dejamos para el EDA, que haremos solo con el train.</p>
 <h2 id="1.-Carga-de-datos">1. Carga de datos<a class="anchor-link" href="#1.-Carga-de-datos">¶</a></h2><p>El archivo usa <code>;</code> como separador y no trae columna de índice.</p>
 </div>
 </div>
@@ -8655,7 +8655,7 @@ Pisos de más de 250 m2: 3774 de 28610 -&gt; 13 %
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Con la conversión, la mediana sale en torno a 121 m² en los pisos, 202 m² en las casas y 2.985 m² en las granjas. También aparecen valores extremos: hay superficies de 0 m² y de hasta 3,1 millones de m². Entre los anuncios de venta, 17 miden menos de 10 m², 603 más de 2.500 m², y 3.774 pisos (el 13 %) pasan de 250 m².</p>
-<p>En la limpieza (<code>01_limpieza</code>) fijamos los límites por tipo de vivienda a partir del precio por m²: pisos de hasta 600 m² y casas de menos de 5.000 m².</p>
+<p>En la limpieza (<code>02_limpieza</code>) fijamos los límites por tipo de vivienda a partir del precio por m²: pisos de hasta 600 m² y casas de menos de 5.000 m².</p>
 <h3 id="6.4-Ceros-en-ba%C3%B1os-y-habitaciones">6.4 Ceros en baños y habitaciones<a class="anchor-link" href="#6.4-Ceros-en-ba%C3%B1os-y-habitaciones">¶</a></h3>
 </div>
 </div>
@@ -9017,13 +9017,7 @@ Faisalabad      9080   4.7
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Zonas distintas (location): 1536
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Subzonas distintas (location_id): 4321
+Subzonas distintas (location_id): 4321
 Máximo de subzonas dentro de una zona: 248
 Puntos de coordenadas distintos: 8818
 Nombres de zona que aparecen en más de una ciudad: 66
@@ -9107,7 +9101,7 @@ Ventas con precio menor de 1000 euros: 93
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>El precio de venta tiene una cola muy larga a la derecha (asimetría de 8,7) y en escala logarítmica queda mucho más simétrico (asimetría de −0,3). En el EDA (<code>03_EDA</code>) confirmamos con el train que conviene modelar <code>log(price)</code>.</p>
+<p>El precio de venta tiene una cola muy larga a la derecha (asimetría de 8,7) y en escala logarítmica queda mucho más simétrico (asimetría de −0,3). En el EDA (<code>04_EDA</code>) confirmamos con el train que conviene modelar <code>log(price)</code>.</p>
 <p>Hay 93 ventas por debajo de 1.000 € (unas 180.000 rupias). En la limpieza previa filtramos los precios de menos de 1.000 €.</p>
 </div>
 </div>

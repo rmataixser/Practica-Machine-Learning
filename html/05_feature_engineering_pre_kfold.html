@@ -32,6 +32,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .highlight .m { color: var(--jp-mirror-editor-number-color) } /* Literal.Number */
 .highlight .s { color: var(--jp-mirror-editor-string-color) } /* Literal.String */
 .highlight .ow { color: var(--jp-mirror-editor-operator-color); font-weight: bold } /* Operator.Word */
+.highlight .pm { color: var(--jp-mirror-editor-punctuation-color) } /* Punctuation.Marker */
 .highlight .w { color: var(--jp-mirror-editor-variable-color) } /* Text.Whitespace */
 .highlight .mb { color: var(--jp-mirror-editor-number-color) } /* Literal.Number.Bin */
 .highlight .mf { color: var(--jp-mirror-editor-number-color) } /* Literal.Number.Float */
@@ -7820,7 +7821,7 @@ a.anchor-link {
 </tr>
 <tr>
 <td><code>cat</code></td>
-<td>Modelos con tratamiento nativo de categóricas (LightGBM, CatBoost...)</td>
+<td>Modelos con tratamiento nativo de categóricas.</td>
 <td>Tipo <code>category</code></td>
 </tr>
 </tbody>
@@ -7836,13 +7837,13 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span> <span class="nn">sys</span>
-<span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
 <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">".."</span><span class="p">)</span>
-<span class="kn">from</span> <span class="nn">src.preprocesado</span> <span class="kn">import</span> <span class="n">COLS_CATEGORICAS</span><span class="p">,</span> <span class="n">a_categorias</span><span class="p">,</span> <span class="n">anadir_frec_zona</span><span class="p">,</span> <span class="n">crear_variables</span><span class="p">,</span> <span class="n">one_hot</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">src.preprocesado</span><span class="w"> </span><span class="kn">import</span> <span class="n">COLS_CATEGORICAS</span><span class="p">,</span> <span class="n">a_categorias</span><span class="p">,</span> <span class="n">anadir_frec_zona</span><span class="p">,</span> <span class="n">crear_variables</span><span class="p">,</span> <span class="n">one_hot</span>
 </pre></div>
 </div>
 </div>
@@ -7871,7 +7872,7 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>train: (51809, 12) | test: (12913, 12)
+<pre>train: (51777, 12) | test: (12945, 12)
 </pre>
 </div>
 </div>
@@ -7886,7 +7887,7 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="1.-Variables-nuevas-comunes-a-las-dos-versiones">1. Variables nuevas comunes a las dos versiones<a class="anchor-link" href="#1.-Variables-nuevas-comunes-a-las-dos-versiones">¶</a></h2><p><code>crear_variables</code> añade estas columnas, que solo dependen de la propia fila y por eso se aplican igual al train y al test:</p>
 <ul>
-<li><strong><code>zona</code></strong> = <code>city | location</code>. En el notebook 01 vimos que 66 nombres de zona se repiten en varias ciudades (hay un <em>DHA Defence</em> en Lahore y otro en Karachi), y no son errores: son urbanizaciones distintas, con coordenadas y precios distintos. Usar solo <code>location</code> mezclaría zonas diferentes.</li>
+<li><strong><code>zona</code></strong> = <code>city | location</code>. En el EDA (sección 7.3) vimos que 62 nombres de zona se repiten en varias ciudades y reúnen el 26,9 % de los anuncios del train (hay un <em>DHA Defence</em> en Lahore, otro en Karachi y otro en Islamabad, con medianas de 228.000 €, 251.000 € y 111.000 €). No son errores: son urbanizaciones distintas.</li>
 <li><strong><code>location_id</code> como texto</strong>. Es un código de subzona, no una cantidad: el 1625 no es "más" que el 456.</li>
 <li><strong>Logaritmos de superficie, baños y habitaciones</strong>. En el EDA el precio frente a la superficie era casi una recta en escala logarítmica. Como el objetivo es <code>log(price)</code>, con las variables en log un modelo lineal capta efectos proporcionales (un 1 % más de superficie sube el precio un porcentaje fijo). A los árboles no les cambia nada, porque el logaritmo no altera el orden de los valores.</li>
 <li><strong>Quitamos <code>date_added</code></strong>: en el EDA vimos que es la fecha de la última actualización y que dos tercios de los anuncios caen en junio y julio de 2019.</li>
@@ -7999,7 +8000,10 @@ a.anchor-link {
 <ul>
 <li>Cuenta por <code>zona</code> (ciudad y zona), no solo por <code>location</code>.</li>
 <li>Las frecuencias se calculan <strong>solo con el train</strong>. Al test se le asignan las del train, y las zonas que no aparecen en el train reciben 0. Contar dentro del test sería usar información que no tendríamos al predecir un anuncio nuevo.</li>
-<li>No usa el precio, así que no hay fuga del objetivo.</li>
+<li><ul>
+<li>No usa el precio, así que no hay fuga del objetivo. Por eso puede calcularse aquí, fuera del <code>Pipeline</code>: en la validación cruzada la frecuencia incluye también los anuncios del pliegue de validación, pero solo cuenta cuántos anuncios hay en cada zona, un dato que el portal conoce igualmente cuando se publica un anuncio nuevo.</li>
+</ul>
+</li>
 </ul>
 </div>
 </div>
@@ -8015,7 +8019,7 @@ a.anchor-link {
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">train</span><span class="p">,</span> <span class="n">test</span> <span class="o">=</span> <span class="n">anadir_frec_zona</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">test</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Zonas en el train: </span><span class="si">{</span><span class="n">train</span><span class="p">[</span><span class="s1">'zona'</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Anuncios del test en zonas que no están en el train: </span><span class="si">{</span><span class="p">(</span><span class="n">test</span><span class="p">[</span><span class="s1">'frec_zona'</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Anuncios del test en zonas que no están en el train: </span><span class="si">{</span><span class="p">(</span><span class="n">test</span><span class="p">[</span><span class="s1">'frec_zona'</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="n">train</span><span class="p">[</span><span class="s2">"frec_zona"</span><span class="p">]</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -8029,22 +8033,22 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Zonas en el train: 1409
-Anuncios del test en zonas que no están en el train: 61
+<pre>Zonas en el train: 1406
+Anuncios del test en zonas que no están en el train: 58
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[4]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>count    51809.000000
-mean         0.016000
-std          0.017823
+<pre>count    51777.000000
+mean         0.016023
+std          0.017744
 min          0.000019
-25%          0.001641
-50%          0.007933
-75%          0.027389
-max          0.056998
+25%          0.001642
+50%          0.007610
+75%          0.026421
+max          0.056145
 Name: frec_zona, dtype: float64</pre>
 </div>
 </div>
@@ -8097,7 +8101,7 @@ Name: frec_zona, dtype: float64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="3.2-Versi%C3%B3n-cat:-tipo-category">3.2 Versión <code>cat</code>: tipo <code>category</code><a class="anchor-link" href="#3.2-Versi%C3%B3n-cat:-tipo-category">¶</a></h3><p><code>a_categorias</code> convierte <code>city</code>, <code>property_type</code>, <code>zona</code> y <code>location_id</code> al tipo <code>category</code> de pandas, que es lo que LightGBM y CatBoost reconocen como categórica. Las categorías se fijan con el train: así el test usa los mismos códigos, y una zona del test que no esté en el train queda como valor ausente, que estos modelos saben tratar.</p>
+<h3 id="3.2-Versi%C3%B3n-cat:-tipo-category">3.2 Versión <code>cat</code>: tipo <code>category</code><a class="anchor-link" href="#3.2-Versi%C3%B3n-cat:-tipo-category">¶</a></h3><p><code>a_categorias</code> convierte <code>city</code>, <code>property_type</code>, <code>zona</code> y <code>location_id</code> al tipo <code>category</code> de pandas, para los modelos que admiten variables categóricas sin codificarlas. Las categorías se fijan con el train: así el test usa los mismos códigos, y una zona del test que no esté en el train queda como valor ausente, que estos modelos saben tratar.</p>
 <p>Ojo: <code>HistGradientBoostingRegressor</code> también admite categóricas, pero como máximo 255 por variable, y <code>zona</code> y <code>location_id</code> tienen más de mil. Con HGB hay que usar la versión <code>nocat</code>.</p>
 </div>
 </div>
@@ -8136,8 +8140,8 @@ dtype: object
 Valores del test que no están en el train:
 city               0
 property_type      0
-zona              61
-location_id      205
+zona              58
+location_id      201
 dtype: int64
 </pre>
 </div>
@@ -8151,7 +8155,7 @@ dtype: int64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4.-Guardado">4. Guardado<a class="anchor-link" href="#4.-Guardado">¶</a></h2><p>Guardamos en <em>parquet</em> y no en CSV porque conserva los tipos: en CSV el tipo <code>category</code> y el <code>location_id</code> como texto se perderían al volver a leer. Hace falta <code>pyarrow</code> (<code>pip install pyarrow</code>).</p>
+<h2 id="4.-Guardado">4. Guardado<a class="anchor-link" href="#4.-Guardado">¶</a></h2><p>Guardamos en <em>parquet</em> y no en CSV porque conserva los tipos: en CSV el tipo <code>category</code> y el <code>location_id</code> como texto se perderían al volver a leer. Hace falta pyarrow, incluido en requirements.txt.</p>
 <p>Para leerlos: <code>pd.read_parquet("../data/gold/train_nocat.parquet")</code>.</p>
 </div>
 </div>
@@ -8183,10 +8187,10 @@ dtype: int64
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>train_nocat: (51809, 21)
-test_nocat: (12913, 21)
-train_cat: (51809, 16)
-test_cat: (12913, 16)
+<pre>train_nocat: (51777, 21)
+test_nocat: (12945, 21)
+train_cat: (51777, 16)
+test_cat: (12945, 16)
 </pre>
 </div>
 </div>
