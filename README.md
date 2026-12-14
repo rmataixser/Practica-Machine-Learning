@@ -181,14 +181,13 @@ Practica-Machine-Learning/
    git clone https://github.com/rmataixser/Practica-Machine-Learning.git
    ```
 2. Descargar `Property.csv` de [Kaggle](https://www.kaggle.com/datasets/huzzefakhan/zameencom-property-data-pakistan) y guardarlo en `data/bronze/`.
-3. Instalar las librerías (el notebook 05 guarda los datos en parquet y necesita también `pyarrow`):
+3. Crear un entorno con Python 3.12 e instalar las versiones exactas de las librerías:
    ```
    pip install -r requirements.txt
-   pip install pyarrow
    ```
 4. Ejecutar los notebooks en orden, desde el 01. Los resultados de cada modelo se guardan en `resultados/`, y el notebook 09 los lee para compararlos.
 
-La partición en pliegues puede variar ligeramente entre versiones de scikit-learn, por lo que conviene usar la misma versión para obtener exactamente los mismos números.
+Las versiones de `requirements.txt` están fijadas porque la partición train/test y los pliegues de la validación cruzada (`StratifiedGroupKFold`) pueden cambiar entre versiones de scikit-learn. Con esas versiones se obtienen exactamente los resultados de este repositorio.
 
 ## 9. Referencias
 
