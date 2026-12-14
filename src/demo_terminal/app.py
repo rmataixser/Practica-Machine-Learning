@@ -101,11 +101,11 @@ def veredicto(diferencia_pct):
 
 
 def error_tipico_del_modelo():
-    """Error porcentual mediano del Random Forest en la validación cruzada (notebook 07)."""
-    if not rutas.RESULTADOS_RF.exists():
+    """Error porcentual mediano del gradient boosting en la validación cruzada (notebook 08)."""
+    if not rutas.RESULTADOS_GB.exists():
         return None
-    resultados = pd.read_csv(rutas.RESULTADOS_RF)
-    fila = resultados[(resultados["modelo"] == "Random Forest") & (resultados["fold"] == "media")]
+    resultados = pd.read_csv(rutas.RESULTADOS_GB)
+    fila = resultados[(resultados["modelo"] == "Gradient Boosting") & (resultados["fold"] == "media")]
     if fila.empty:
         return None
     return float(fila["error_pct_mediano"].iloc[0])
@@ -151,7 +151,7 @@ def valorar_una_casa(modelo, anuncios, error_tipico):
 
 def main():
     print("=" * 60)
-    print("¿Es justo el precio de esta vivienda? (Random Forest del notebook 07)")
+    print("¿Es justo el precio de esta vivienda? (gradient boosting del notebook 08)")
     print("=" * 60)
 
     modelo = cargar_modelo()
