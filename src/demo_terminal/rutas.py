@@ -6,6 +6,6 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[2]
 
 TRAIN_GOLD = RAIZ / "data" / "gold" / "train_nocat.parquet"
-HIPERPARAMETROS_RF = RAIZ / "resultados" / "hiperparametros" / "07_random_forest.csv"
-RESULTADOS_RF = RAIZ / "resultados" / "07_random_forest.csv"
-MODELO = RAIZ / "resultados" / "modelos" / "demo_random_forest.joblib"
+HIPERPARAMETROS_GB = RAIZ / "resultados" / "hiperparametros" / "08_gradient_boosting.csv"
+RESULTADOS_GB = RAIZ / "resultados" / "08_gradient_boosting.csv"
+MODELO = RAIZ / "resultados" / "modelos" / "demo_gradient_boosting.joblib"
