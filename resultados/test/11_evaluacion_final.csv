@@ -1,0 +1,4 @@
+evaluacion,rmse_log,mae_log,error_pct_mediano,mae_eur,r2_log
+Modelo final · validación cruzada,0.28438,0.18993,13.56886,27502.06876,0.91771
+Modelo final · test,0.27415,0.1868,13.57761,26695.31021,0.92419
+Referencia (mediana del train) · test,0.99753,0.79472,63.63636,98734.43303,-0.00372

@@ -1,7 +1,7 @@
 """Convierte los pocos datos que da el usuario en la fila completa que necesita el modelo.
 
 El usuario solo dice: ciudad, zona, tipo, superficie, baños y habitaciones.
-Lo demás (subzona, coordenadas, distancia al centro, frecuencia de la zona y one-hot)
+Lo demás (coordenadas, distancia al centro, frecuencia de la zona y one-hot)
 se saca de los anuncios del train que están en esa misma zona.
 """
 
@@ -35,22 +35,18 @@ def construir_casa(anuncios, ciudad, zona, tipo, superficie_m2, banos, habitacio
     """Devuelve un DataFrame de una fila con todas las columnas que usa el modelo."""
     de_la_zona = anuncios[(anuncios["city"] == ciudad) & (anuncios["location"] == zona)]
 
-    # Subzona: la más habitual de la zona (el usuario no conoce los códigos de subzona)
-    subzona = de_la_zona["location_id"].mode()[0]
-    de_la_subzona = de_la_zona[de_la_zona["location_id"] == subzona]
-
     casa = pd.DataFrame([{
         "city": ciudad,
         "location": zona,
-        "location_id": subzona,
+        "location_id": "",   # el modelo final no usa la subzona (notebook 10)
         "property_type": tipo,
         "Total_Area": superficie_m2,
         "baths": banos,
         "bedrooms": habitaciones,
-        # Coordenadas y distancia al centro: las típicas de esa subzona
-        "latitude": de_la_subzona["latitude"].median(),
-        "longitude": de_la_subzona["longitude"].median(),
-        "dist_centro_km": de_la_subzona["dist_centro_km"].median(),
+        # Coordenadas y distancia al centro: las típicas de los anuncios de esa zona
+        "latitude": de_la_zona["latitude"].median(),
+        "longitude": de_la_zona["longitude"].median(),
+        "dist_centro_km": de_la_zona["dist_centro_km"].median(),
     }])
 
     # Las mismas variables nuevas que en el notebook 05 (zona, logaritmos...)

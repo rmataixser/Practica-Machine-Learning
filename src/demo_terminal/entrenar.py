@@ -1,7 +1,7 @@
-"""Entrena el gradient boosting del notebook 08 con todo el train y lo guarda.
+"""Entrena el modelo final (el gradient boosting del notebook 11) con todo el train y lo guarda.
 
+Normalmente lo guarda el notebook 11. Si la demo no lo encuentra, lo entrena con esta función.
 Se puede ejecutar a mano:   python -m src.demo_terminal.entrenar
-La app también lo llama sola la primera vez, si no encuentra el modelo guardado.
 """
 
 import joblib
@@ -11,6 +11,8 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 
 from src.demo_terminal import rutas
 from src.preprocesado import crear_pipeline
+
+COLS_PRECIO_MEDIO_FINAL = ["zona"]   # variables elegidas en el notebook 10
 
 
 def leer_hiperparametros():
@@ -36,7 +38,7 @@ def entrenar_y_guardar():
 
     # early_stopping=False: usa siempre todos los árboles, igual que en el notebook 08
     boosting = HistGradientBoostingRegressor(**hiperparametros, early_stopping=False, random_state=42)
-    modelo = crear_pipeline("arbol", boosting)
+    modelo = crear_pipeline("arbol", boosting, cols_precio_medio=COLS_PRECIO_MEDIO_FINAL)
 
     print(f"Entrenando con {len(train)} anuncios (puede tardar un minuto)...")
     modelo.fit(X, y)
