@@ -1,4 +1,4 @@
 modelo,alpha,l1_ratio
 Ridge,10.0,
 Lasso,0.0001,
-ElasticNet,0.0001,0.5
+ElasticNet,0.0001,0.8
