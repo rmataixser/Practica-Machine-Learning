@@ -7,5 +7,5 @@ RAIZ = Path(__file__).resolve().parents[2]
 
 TRAIN_GOLD = RAIZ / "data" / "gold" / "train_nocat.parquet"
 HIPERPARAMETROS_GB = RAIZ / "resultados" / "hiperparametros" / "08_gradient_boosting.csv"
-RESULTADOS_GB = RAIZ / "resultados" / "08_gradient_boosting.csv"
-MODELO = RAIZ / "resultados" / "modelos" / "demo_gradient_boosting.joblib"
+RESULTADOS_FINAL = RAIZ / "resultados" / "seleccion" / "10_modelo_final.csv"
+MODELO = RAIZ / "resultados" / "modelos" / "modelo_final.joblib"   # el mismo que guarda el notebook 11
